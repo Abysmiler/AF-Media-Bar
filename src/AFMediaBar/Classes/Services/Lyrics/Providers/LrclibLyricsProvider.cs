@@ -14,20 +14,14 @@ public sealed class LrclibLyricsProvider : ILyricsProvider
     public async Task<LyricsResult?> GetLyricsAsync(LyricsRequest request, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(request.Title)) return null;
-        // 先按标题原写法搜完所有歌手组合，全部没命中再换成归一化写法重试：
-        // 只有半角中点这类写法差异才会产生第二个标题，正常情况仍然只搜一轮。
-        // Try every artist combination with the original title first, then repeat with the normalized one: only a spelling
-        // difference such as a halfwidth middle dot yields a second title, so the usual case stays a single round.
-        foreach (var title in LyricsSearchQueryPolicy.BuildTitleVariants(request))
+        // 按策略生成的有序 (标题, 歌手) 序列逐轮重试：正常情况单轮完成，QQ 音乐仅在末尾补一次原写法兜底。
+        foreach (var (title, artist) in LyricsSearchQueryPolicy.BuildLrclibQueries(request))
         {
-            foreach (var artist in LyricsSearchQueryPolicy.BuildArtists(request))
-            {
-                cancellationToken.ThrowIfCancellationRequested();
-                var candidates = await _api.Search(title, artist).ConfigureAwait(false);
-                cancellationToken.ThrowIfCancellationRequested();
-                var result = Resolve(request, candidates ?? [], cancellationToken);
-                if (result is not null) return result;
-            }
+            cancellationToken.ThrowIfCancellationRequested();
+            var candidates = await _api.Search(title, artist).ConfigureAwait(false);
+            cancellationToken.ThrowIfCancellationRequested();
+            var result = Resolve(request, candidates ?? [], cancellationToken);
+            if (result is not null) return result;
         }
         return null;
     }
