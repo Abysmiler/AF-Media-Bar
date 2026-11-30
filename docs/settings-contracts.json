@@ -1,11 +1,11 @@
 {
   "formatVersion": 2,
-  "latestRelease": "v1.7.1",
+  "latestRelease": "v1.8.0",
   "settingsSchemaVersion": 2,
   "settings": {
     "experiments": {
       "bluetoothBattery": "v1.6.0",
-      "nonsPlayerQueue": "unreleased",
+      "nonsPlayerQueue": "v1.8.0",
       "memoryTools": "v1.6.0",
       "systemMemoryCleanup": "v1.6.0",
       "floatingBar": "v1.5.0",
@@ -125,11 +125,11 @@
       "attemptMode": "v1.5.0",
       "resultMode": "v1.5.0",
       "prioritySourceIds": "v1.5.0",
-      "sourceProxyModes": "unreleased",
+      "sourceProxyModes": "v1.8.0",
       "localEnabled": "v1.7.0",
       "localFallbackOnly": "v1.7.0",
       "localFolders": "v1.7.0",
-      "appleMusicOriginalNamesEnabled": "unreleased"
+      "appleMusicOriginalNamesEnabled": "v1.8.0"
     },
     "lyricsSyllableHighlightEnabled": "v1.2.0",
     "lyricsTextAlignment": "v1.2.0",
@@ -188,7 +188,7 @@
       "contentHeightDip": "v1.2.0",
       "refreshRateHz": "v1.2.0",
       "sensitivityPercent": "v1.2.0",
-      "showPeakMarkers": "unreleased",
+      "showPeakMarkers": "v1.8.0",
       "style": "v1.2.0"
     },
     "taskbarBarAvoidIcons": "v1.2.0",
@@ -200,7 +200,7 @@
     "taskbarExperience": {
       "$release": "v1.2.0",
       "arrangement": "v1.4.0",
-      "artworkProgressStyle": "unreleased",
+      "artworkProgressStyle": "v1.8.0",
       "artworkProgressVisible": "v1.4.0",
       "artworkVisible": "v1.3.0",
       "componentSpacingDip": "v1.2.0",
@@ -238,7 +238,7 @@
         "previousNextVisible": "v1.2.0",
         "progressVisible": "v1.2.0",
         "inputDeviceVisible": "v1.5.0",
-        "queueVisible": "unreleased"
+        "queueVisible": "v1.8.0"
       },
       "hoverLayerEnabled": "v1.2.0",
       "idleComponents": "v1.2.1",
@@ -260,7 +260,7 @@
           "$items": {
             "component": "v1.7.0",
             "isVisible": "v1.7.0",
-            "deviceId": "unreleased"
+            "deviceId": "v1.8.0"
           }
         },
         "idle": {
@@ -268,7 +268,7 @@
           "$items": {
             "component": "v1.7.0",
             "isVisible": "v1.7.0",
-            "deviceId": "unreleased"
+            "deviceId": "v1.8.0"
           }
         },
         "hover": {
@@ -276,7 +276,7 @@
           "$items": {
             "component": "v1.7.0",
             "isVisible": "v1.7.0",
-            "deviceId": "unreleased"
+            "deviceId": "v1.8.0"
           }
         }
       }
@@ -322,17 +322,17 @@
       "lastKnownName": "v1.6.0",
       "displayMode": "v1.6.0",
       "notifications": "v1.6.0",
-      "connectionNotifications": "unreleased",
-      "cycleIntervalSeconds": "unreleased",
-      "fillColor": "unreleased",
+      "connectionNotifications": "v1.8.0",
+      "cycleIntervalSeconds": "v1.8.0",
+      "fillColor": "v1.8.0",
       "lowThreshold": "v1.6.0",
-      "visualStyle": "unreleased",
-      "presentationMode": "unreleased",
+      "visualStyle": "v1.8.0",
+      "presentationMode": "v1.8.0",
       "selectedDevices": {
-        "$release": "unreleased",
+        "$release": "v1.8.0",
         "$items": {
-          "id": "unreleased",
-          "name": "unreleased"
+          "id": "v1.8.0",
+          "name": "v1.8.0"
         }
       }
     },
@@ -526,8 +526,8 @@
     "LyricsSourceProxyMode": {
       "paths": ["settings.lyricsSource.sourceProxyModes"],
       "members": {
-        "FollowSystem": { "value": 0, "release": "unreleased" },
-        "Direct": { "value": 1, "release": "unreleased" }
+        "FollowSystem": { "value": 0, "release": "v1.8.0" },
+        "Direct": { "value": 1, "release": "v1.8.0" }
       }
     },
     "LyricsSourceResultMode": {
@@ -560,7 +560,7 @@
         },
         "FromCover": {
           "value": 2,
-          "release": "unreleased"
+          "release": "v1.8.0"
         }
       }
     },
@@ -636,11 +636,11 @@
       "members": {
         "Line": {
           "value": 0,
-          "release": "unreleased"
+          "release": "v1.8.0"
         },
         "Fill": {
           "value": 1,
-          "release": "unreleased"
+          "release": "v1.8.0"
         }
       }
     },
@@ -1094,11 +1094,11 @@
         },
         "Dots": {
           "value": 4,
-          "release": "unreleased"
+          "release": "v1.8.0"
         },
         "Area": {
           "value": 5,
-          "release": "unreleased"
+          "release": "v1.8.0"
         }
       }
     },
@@ -1329,7 +1329,7 @@
         },
         "Queue": {
           "value": 17,
-          "release": "unreleased"
+          "release": "v1.8.0"
         }
       }
     },
@@ -1548,7 +1548,7 @@
         },
         "NumericFull": {
           "value": 5,
-          "release": "unreleased"
+          "release": "v1.8.0"
         }
       }
     },
@@ -1559,11 +1559,11 @@
       "members": {
         "Numeric": {
           "value": 0,
-          "release": "unreleased"
+          "release": "v1.8.0"
         },
         "Graphic": {
           "value": 1,
-          "release": "unreleased"
+          "release": "v1.8.0"
         }
       }
     },
@@ -1574,11 +1574,11 @@
       "members": {
         "Cycle": {
           "value": 0,
-          "release": "unreleased"
+          "release": "v1.8.0"
         },
         "Parallel": {
           "value": 1,
-          "release": "unreleased"
+          "release": "v1.8.0"
         }
       }
     }
