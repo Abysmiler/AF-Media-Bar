@@ -1,4 +1,4 @@
-# 从已审核的版本清单追加中文亮点，保留历史；只写本地目录，不发布 Release 或推送分支。
+﻿# 从已审核的版本清单追加中文亮点，保留历史；只写本地目录，不发布 Release 或推送分支。
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$ManifestPath,
@@ -39,9 +39,17 @@ function Get-ChineseText([object]$Title, [object]$Highlights, [object]$Content =
 }
 
 function Assert-NotesUrl([object]$Value, [string]$Version) {
-    $prefix = 'https://github.com/' + $Repository + '/releases/tag/'
-    if ($Value -isnot [string] -or $Value -notmatch ('^' + [regex]::Escape($prefix) + 'v(?<tagVersion>\d+\.\d+\.\d+(?:\.\d+)?)$') -or
-        (Get-NormalizedVersion $Matches.tagVersion) -ne $Version) {
+    $repos = @($Repository, 'Fervent-Tempo/AF-Media-Bar', 'af-desktop/AF-Media-Bar', 'af-desktop/AF-Desktop') | Select-Object -Unique
+    $matched = $false
+    foreach ($repo in $repos) {
+        $prefix = 'https://github.com/' + $repo + '/releases/tag/'
+        if ($Value -is [string] -and $Value -match ('^' + [regex]::Escape($prefix) + 'v(?<tagVersion>\d+\.\d+\.\d+(?:\.\d+)?)$') -and
+            (Get-NormalizedVersion $Matches.tagVersion) -eq $Version) {
+            $matched = $true
+            break
+        }
+    }
+    if (-not $matched) {
         throw 'Invalid official release notes link.'
     }
 }
