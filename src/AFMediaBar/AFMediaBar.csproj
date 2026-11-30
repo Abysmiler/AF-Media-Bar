@@ -33,7 +33,7 @@
     <AssemblyTitle>AF Media Bar</AssemblyTitle>
     <Product>AF Media Bar</Product>
     <Description>Media control and minor beautification software for Windows 10/11 desktops.</Description>
-    <Version>1.7.1</Version>
+    <Version>1.8.0</Version>
     <Authors>AmorFate</Authors>
     <Copyright>Copyright (c) 2026 AmorFate</Copyright>
     <RepositoryUrl>https://github.com/Fervent-Tempo/AF-Media-Bar</RepositoryUrl>
@@ -113,8 +113,7 @@
     <Resource Include="Assets\Sponsor\*.png" />
     <Resource Include="Assets\Sponsor\*.jpg" />
     <Resource Include="Assets\Sponsor\*.jpeg" />
-    <Resource Include="..\..\docs\assets\readme\hero-zn.png" Link="Assets\Home\hero-zh.png" />
-    <Resource Include="..\..\docs\assets\readme\hero-us.png" Link="Assets\Home\hero-en.png" />
+    <Resource Include="..\..\docs\assets\readme\hero.png" Link="Assets\Home\hero.png" />
     <EmbeddedResource Include="Resources\ReleaseHighlights.json" />
     <EmbeddedResource Include="..\..\docs\contributors.json" LogicalName="AFMediaBar.Resources.Contributors.json" />
     <EmbeddedResource Include="..\..\docs\sponsors.json" LogicalName="AFMediaBar.Resources.Sponsors.json" />

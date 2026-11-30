@@ -6,6 +6,37 @@ All notable changes to AF Media Bar are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.0] - 2026-11-30
+
+Add Nons Player queue integration, redesign spectrum styles and cover-based accent colors, add per-source lyric proxies and unified device battery, move SMTC onto a serialized host, and prepare update endpoints for the `AF-Desktop` repository rename.
+
+### Added
+
+- Integrate the Nons Player local API and experimental queue entry, add a taskbar queue button with single-click playback and fade-in cover loading, and add an accent-highlighted shuffle toggle to the full panel.
+- Redesign spectrum tracking with six visual styles (including area curve and dots, defaulting to area curve), raise bar-count and height limits, and turn peak markers off by default.
+- Add cover-based accent color extraction with minimum contrast enforcement against light/dark themes, syncing WPF-UI and app themes and falling back to the system accent when no artwork is available.
+- Refine artwork edge progress into a thin contour line and add a wave-animated fill style (`Fill`) that starts and stops with playback state.
+- Add per-source lyric proxy modes (following system by default, scoped to lyric requests only) and per-source connectivity testing.
+- Restore Apple Music localized titles to original names before lyric lookup (including manual rules), add QQ Music romanization, and preserve embedded romanization in KuGou KRC lyrics.
+- Add unified device battery monitoring and the numeric-only 2 performance widget style.
+- Add fallback update manifest, release highlights, and release-notes URL support for the upcoming `af-desktop/AF-Desktop` repository rename.
+
+### Changed
+
+- Replace `Dubya.WindowsMediaController` with a dedicated serialized STA SMTC host, unify SMTC-first media merging, and consolidate KuGou/NetEase reader validation.
+- Reconcile spectrum capture state instead of rebuilding on endpoint notifications and ignore notifications caused by capture start/stop.
+- Refine the lyric source proxy list layout by removing redundant row descriptions, placing test status to the left of the combo box so controls stay aligned, and eliminating empty button tooltips.
+- Add offline highlights for 1.7.1 and update the sponsor list.
+
+### Fixed
+
+- Split bilingual local lyrics (LRC / ASS / SRT) conservatively by timestamp; normalize lyric request metadata, fix QQ Music bracketed aliases and empty-artist fallback for LRCLIB, wait for stable SMTC duration on track switches, and back off failed automatic lookups.
+- Bound romanization enrichment to the remaining request budget so timeouts keep main lyrics and translations; check KuGou lyric API status 200, preserve KRC offsets, and treat empty HTTP 200 responses from Soda Music as unreachable.
+- Fix Chinese script conversion causing the same lyric line to scroll repeatedly.
+- Stop reporting NetEase as a read failure when the client is not running; publish timeline updates when NetEase roaming lacks metadata and re-evaluate lyric fallback.
+- Synchronize artwork progress rings and wave phase on zoom clones to eliminate flicker, and hide the drag handle when position is locked.
+- Release raw cover streams, recycle references, and eliminate row vertical jitter during queue open and cover loading; validate taskbar HWND identity and support controlled composition-channel recovery.
+
 ## [1.7.1] - 2026-11-12
 
 Improve tray interactions and context menus, unify window materials, and fix player progress and lyrics issues.
@@ -436,6 +467,7 @@ The first release of the rebuilt interface and interaction model: taskbar lyrics
 - Restricted native library lookup to System32.
 - Removed generic execution of media-provided `.exe` source identifiers.
 
+[1.8.0]: https://github.com/af-desktop/AF-Media-Bar/compare/v1.7.1...v1.8.0
 [1.7.1]: https://github.com/Fervent-Tempo/AF-Media-Bar/compare/v1.7.0...v1.7.1
 [1.4.0]: https://github.com/Fervent-Tempo/AF-Media-Bar/compare/v1.3.2...v1.4.0
 [1.3.2]: https://github.com/Fervent-Tempo/AF-Media-Bar/compare/v1.3.1...v1.3.2

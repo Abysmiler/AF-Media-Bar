@@ -260,10 +260,12 @@ public partial class QuickStartViewModel : ObservableObject, IDisposable
         }
         HomeFeatureCard[] items =
         [
+            Card("rename", "development", "Home.Feature.Rename", "Home.Feature.Rename.Body",
+                "pack://application:,,,/AFMediaBar;component/Assets/Home/afd-rename.png"),
+            Card("nons", "feature", "Home.Feature.Nons", "Home.Feature.Nons.Body",
+                "pack://application:,,,/AFMediaBar;component/Assets/Home/nons-integration.png"),
             Card("release", "release", "Home.Feature.Release", "Home.Feature.Release.Body",
-                "pack://application:,,,/AFMediaBar;component/Assets/Home/hero-" + (Language is "zh-Hans" or "zh-Hant" ? "zh" : "en") + ".png"),
-            Card("settings", "feature", "Home.Feature.Settings", "Home.Feature.Settings.Body",
-                "pack://application:,,,/AFMediaBar;component/Assets/Home/settings.png")
+                "pack://application:,,,/AFMediaBar;component/Assets/Home/hero.png")
         ];
         Features.Clear(); foreach (var item in items) Features.Add(item);
         SelectedFeature = Features.FirstOrDefault(item => item.Id == oldId) ?? Features.First();

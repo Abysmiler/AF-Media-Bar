@@ -1,73 +1,92 @@
-# AF Media Bar 1.7.1 — 托盘交互、窗口材质与媒体兼容性
+# AF Media Bar 1.8.0 — Nons 联动、频谱重做与封面取色
 
-改善托盘和右键菜单的日常操作，统一窗口材质，修复播放器进度与歌词显示问题。
+新增 Nons Player 播放队列联动（实验性功能），重做频谱样式与专辑封面取色，并带来逐来源歌词代理与统一设备电量。
 
-## 🖱️ 托盘与交互
+项目将在下个版本更名为 AF Desktop，会有更低的占用、更好看的外观以及更多新功能！
+将会花很长的时间打磨，绝对不会辜负大家的期待！💕
+
+## 🎧 Nons Player 联动
 
 <details>
-<summary>原生托盘图标更清晰</summary>
+<summary>联动 Nons Player：任务栏查看播放队列与单击切歌</summary>
 
-在「托盘操作」中可开启原生托盘图标。图标按系统深浅色和当前单击动作切换，减少透明留白，在托盘中更容易辨认。此选项默认关闭。
+Nons Player 是一款轻量、跨平台、支持多音源的音乐播放器。本版本接入 Nons 本地开放 API 并新增播放队列实验入口，可在任务栏直接打开队列面板查看播放队列歌曲，快捷切歌。
+
+</details>
+
+## 🎨 外观与频谱
+
+<details>
+<summary>重做频谱跟随与六种样式</summary>
+
+统一设置页预览与真实频谱视觉，新增面积曲线、光点等六种样式并默认使用面积曲线。提高柱数与内容高度上限，统一渐变并默认关闭峰值标记；采集改为状态对账，减少设备通知引发的反复重建。
 
 </details>
 
 <details>
-<summary>切换子菜单时收起旧菜单</summary>
+<summary>强调色支持从专辑封面取色</summary>
 
-右键菜单跟随应用字体、文字颜色和窗口材质。悬停媒体来源或快速启动可展开子菜单，切换项目时旧分支会收起，并清除残留高亮。
-
-</details>
-
-<details>
-<summary>改善托盘滚轮与完整面板拖动</summary>
-
-修复组合滚轮操作后松键可能触发额外点击的问题。完整面板拖动手柄移到媒体栏外侧，按背景切换深浅色。
-
-</details>
-
-## 🎨 窗口材质
-
-<details>
-<summary>用同一浓度设置调节窗口材质</summary>
-
-普通窗口采用统一的材质遮罩。曲目通知与子菜单可呈现不同强度的 Acrylic、Mica 和 Mica Alt 近似效果，并跟随材质浓度设置。
-
-</details>
-
-## 🎵 播放器与歌词
-
-<details>
-<summary>识别 Folia 并修复酷狗进度</summary>
-
-增加 Folia 来源识别。恢复酷狗音乐 20.1.61.28014 的播放进度读取，并修复重开播放器后歌曲时长可能失效的问题。没有进度时，提示会等待状态稳定后再出现。
+在「外观 → 强调色」中新增「从专辑封面取色」。切歌时自动提取封面主色并保证与深浅背景的最低对比度，同步更新应用与控件强调色；没有封面时自动回退系统强调色。
 
 </details>
 
 <details>
-<summary>更容易配置和保留本地歌词</summary>
+<summary>封面边缘进度升级并新增注水样式</summary>
 
-本地歌词设置单独显示，文件夹入口更易找到。在线结果匹配明显更弱时，保留已有的本地歌词结果。
+封面边缘进度改为紧贴轮廓的细线描边，并新增「注水」样式，从底部以双层错相位水波呈现播放进度，仅在播放且可见时驱动动画。放大替身同步进度环与水波相位，消除放大缩回时的闪烁。
 
 </details>
 
-## 🔧 稳定性与体验
+## 🎵 歌词与取词
 
 <details>
-<summary>减少隐藏歌词视图的占用</summary>
+<summary>按来源配置歌词代理并测试连通性</summary>
 
-竖向媒体栏使用 WPF 绘制曲目信息。歌词视图在持续隐藏时挂起，并在较深的内存剪枝阶段释放，需要显示时再恢复。设置保存失败时会清理临时文件。
+在「歌词 → 歌词来源代理」中可逐个为音源选择跟随系统或直连（默认跟随系统，仅作用于歌词请求），并支持一键测试网络连通性，汽水音乐返回 200 空响应时准确识别为不可达。优化列表行布局，测试结果不再挤动按钮，也不再出现空白悬停标签。
+
+</details>
+
+<details>
+<summary>Apple Music 原名还原与罗马音补全</summary>
+
+支持将 Apple Music 译名还原为原名后再检索歌词（含手动取词规则），提升外语曲目命中率。补齐 QQ 音乐罗马音并保留酷狗 KRC 内嵌罗马音；罗马音补取按本轮剩余时间执行，超时后保留已获取的正文与译文。
+
+</details>
+
+<details>
+<summary>改进本地双语歌词拆分与取词稳定性</summary>
+
+按时间戳保守拆分本地 LRC、ASS 和 SRT 文件中的正文、译文与音译。修复繁简转换触发同一句歌词重复滚动、中点写法与 QQ 音乐括号别名拖累 LRCLIB 取词及酷狗偏移问题；等待新曲目时长稳定后再取词，并对失败请求逐步延长重试间隔。
+
+</details>
+
+## 🧩 小组件与完整面板
+
+<details>
+<summary>统一设备电量、性能项完整名称回归</summary>
+
+合入统一设备电量功能并补齐观察器防抖与边界处理；性能小组件新增「纯数值 2」显示样式，显示完整的性能项名称。
+
+</details>
+
+## 🔧 稳定性与迁移准备
+
+<details>
+<summary>SMTC 串行宿主与未来更名更新兼容</summary>
+
+移除第三方 SMTC 封装，改用自有串行 STA 宿主统一处理媒体读取、封面拉取与播放控制，并融合酷狗与网易云读取层校验。同时为后续仓库更名为 `af-desktop/AF-Desktop` 提前预留更新清单与亮点目录回退端点，保障老版本平滑收到后续版本通知。
 
 </details>
 
 ## 下载与安装
 
-系统要求与安装方式见 [README](https://github.com/Fervent-Tempo/AF-Media-Bar#readme)。安装包和便携版均自带 .NET 运行时。
+系统要求与安装方式见 [README](https://github.com/af-desktop/AF-Media-Bar#readme)。安装包和便携版均自带 .NET 运行时。
 
-- `AFMediaBar-Setup-v1.7.1-win-x64.exe`：安装版。
-- `AFMediaBar-v1.7.1-win-x64.zip`：便携版，解压即用。
+- `AFMediaBar-Setup-v1.8.0-win-x64.exe`：安装版。
+- `AFMediaBar-v1.8.0-win-x64.zip`：便携版，解压即用。
 
 请使用同一 Release 的 `SHA256SUMS.txt` 核对下载文件。
 
 ## 贡献者
 
-感谢 [Gorden-86](https://github.com/Gorden-86) 和 [Lyrissonare](https://github.com/Lyrissonare) 的贡献，以及反馈问题和支持项目的用户。
+感谢 [Gorden-86](https://github.com/Gorden-86)、[jiamingl610-design](https://github.com/jiamingl610-design)、[Tz-WIND](https://github.com/Tz-WIND)、[leter6626](https://github.com/leter6626)和 [DustOn-CL](https://github.com/DustOn-CL)的贡献，以及反馈问题和支持项目的用户。

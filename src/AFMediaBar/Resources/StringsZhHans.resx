@@ -3933,8 +3933,12 @@
   <data name="Settings.Reorder.MediaBarHelp" xml:space="preserve"><value>拖动调整顺序；也可在实际媒体栏上用鼠标拖动组件。</value></data>
   <data name="ComponentLayout.Parallel" xml:space="preserve"><value>并排指标与顺序</value></data>
   <data name="ComponentLayout.ParallelDescription" xml:space="preserve"><value>与“常驻状态”的常驻显示共用显隐和顺序；无媒体显示请到该页单独调整。</value></data>
-  <data name="Home.Feature.Release" xml:space="preserve"><value>AF Media Bar 1.7.0 — 全新设置首页、组件布局与本地歌词</value></data>
-  <data name="Home.Feature.Release.Body" xml:space="preserve"><value>重新整理设置与导航，让三状态组件布局、性能图表和完整面板更易配置，并支持读取本地歌词。</value></data>
+  <data name="Home.Feature.Rename" xml:space="preserve"><value>即将更名为 AF Desktop — 全新架构，敬请期待</value></data>
+  <data name="Home.Feature.Rename.Body" xml:space="preserve"><value>下个大版本将更名为 AF Desktop，带来更低的资源占用、更精致的外观与更多新功能，并将支持从当前版本平滑接收更新通知。</value></data>
+  <data name="Home.Feature.Nons" xml:space="preserve"><value>联动 Nons Player — 任务栏直接查看播放队列</value></data>
+  <data name="Home.Feature.Nons.Body" xml:space="preserve"><value>Nons Player 是一款轻量、跨平台、支持多音源的音乐播放器。开启实验入口即可在任务栏打开精简队列面板，支持单击切歌与封面淡入加载。</value></data>
+  <data name="Home.Feature.Release" xml:space="preserve"><value>AF Media Bar 1.8.0 — Nons 联动、频谱重做与封面取色</value></data>
+  <data name="Home.Feature.Release.Body" xml:space="preserve"><value>重做六种频谱样式与专辑封面取色强调色，新增封面注水进度、逐来源歌词代理、统一设备电量与串行 SMTC 宿主。</value></data>
   <data name="Start.Highlight.Settings" xml:space="preserve"><value>全新设置页面</value></data>
   <data name="Start.Faq" xml:space="preserve"><value>常见问题</value></data>
   <data name="Start.Faq.Customization" xml:space="preserve"><value>使用第三方美化工具时需要注意什么？</value></data>

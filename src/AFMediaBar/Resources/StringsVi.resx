@@ -3970,8 +3970,12 @@ Bảng đầy đủ mở bằng nhấp hoặc di chuột. Pin thiết bị vẫn
   <data name="Settings.Reorder.MediaBarHelp" xml:space="preserve"><value>Kéo để đổi thứ tự. Bạn cũng có thể kéo các thành phần trực tiếp trên thanh phương tiện.</value></data>
   <data name="ComponentLayout.Parallel" xml:space="preserve"><value>Chỉ số song song và thứ tự</value></data>
   <data name="ComponentLayout.ParallelDescription" xml:space="preserve"><value>Dùng chung hiển thị và thứ tự với bố cục thường trực trong trang Thường trực. Chỉnh bố cục khi không có phương tiện riêng trên trang đó.</value></data>
-  <data name="Home.Feature.Release" xml:space="preserve"><value>AF Media Bar 1.7.0 — Trang cài đặt mới, bố cục thành phần và lời cục bộ</value></data>
-  <data name="Home.Feature.Release.Body" xml:space="preserve"><value>Cài đặt và điều hướng được sắp xếp lại, giúp cấu hình ba trạng thái thành phần, biểu đồ hiệu năng và bảng đầy đủ dễ hơn; hỗ trợ đọc tệp lời cục bộ.</value></data>
+  <data name="Home.Feature.Rename" xml:space="preserve"><value>Sắp đổi tên thành AF Desktop — Kiến trúc mới đang được hoàn thiện</value></data>
+  <data name="Home.Feature.Rename.Body" xml:space="preserve"><value>Phiên bản lớn tiếp theo sẽ đổi tên thành AF Desktop với mức tiêu thụ tài nguyên thấp hơn, giao diện tinh tế hơn và nhiều tính năng mới, vẫn nhận thông báo cập nhật liền mạch.</value></data>
+  <data name="Home.Feature.Nons" xml:space="preserve"><value>Liên kết Nons Player — Xem hàng đợi và chuyển bài ngay trên thanh tác vụ</value></data>
+  <data name="Home.Feature.Nons.Body" xml:space="preserve"><value>Nons Player là trình phát nhạc gọn nhẹ, đa nền tảng và hỗ trợ nhiều nguồn nhạc. Bật mục thử nghiệm để mở bảng hàng đợi gọn nhẹ ngay trên thanh tác vụ.</value></data>
+  <data name="Home.Feature.Release" xml:space="preserve"><value>AF Media Bar 1.8.0 — Liên kết Nons, phổ âm mới và màu nhấn từ ảnh bìa</value></data>
+  <data name="Home.Feature.Release.Body" xml:space="preserve"><value>Sáu kiểu phổ âm mới, màu nhấn trích từ ảnh bìa, tiến độ dạng sóng nước, proxy lời bài hát theo nguồn, pin thiết bị hợp nhất và SMTC host tuần tự.</value></data>
   <data name="Start.Highlight.Settings" xml:space="preserve"><value>Các trang cài đặt hoàn toàn mới</value></data>
   <data name="Start.Faq" xml:space="preserve"><value>Câu hỏi thường gặp</value></data>
   <data name="Start.Faq.Customization" xml:space="preserve"><value>Cần lưu ý gì khi dùng công cụ tùy biến bên thứ ba?</value></data>

@@ -3933,8 +3933,12 @@ The full-panel entry opens on click or hover. Device battery remains an experime
   <data name="Settings.Reorder.MediaBarHelp" xml:space="preserve"><value>Drag to reorder. You can also drag components directly on the media bar.</value></data>
   <data name="ComponentLayout.Parallel" xml:space="preserve"><value>Parallel metrics and order</value></data>
   <data name="ComponentLayout.ParallelDescription" xml:space="preserve"><value>Shares visibility and order with the resident layout in At rest. Configure the no-media layout separately on that page.</value></data>
-  <data name="Home.Feature.Release" xml:space="preserve"><value>AF Media Bar 1.7.0 — A new Settings home, component layouts and local lyrics</value></data>
-  <data name="Home.Feature.Release.Body" xml:space="preserve"><value>Reorganized Settings and navigation make three-state component layouts, performance charts and the full panel easier to configure, with support for local lyric files.</value></data>
+  <data name="Home.Feature.Rename" xml:space="preserve"><value>Becoming AF Desktop — A brand-new rewrite is coming</value></data>
+  <data name="Home.Feature.Rename.Body" xml:space="preserve"><value>The next major release will rename the project to AF Desktop, bringing lower resource usage, a refined look, and more features with seamless update notifications.</value></data>
+  <data name="Home.Feature.Nons" xml:space="preserve"><value>Nons Player Integration — Taskbar queue and one-click track switching</value></data>
+  <data name="Home.Feature.Nons.Body" xml:space="preserve"><value>Nons Player is a lightweight, cross-platform, multi-source music player. Enable the experimental entry to browse the queue right from the taskbar and switch tracks with a click.</value></data>
+  <data name="Home.Feature.Release" xml:space="preserve"><value>AF Media Bar 1.8.0 — Nons integration, redesigned spectrum and cover accents</value></data>
+  <data name="Home.Feature.Release.Body" xml:space="preserve"><value>Six redesigned spectrum styles, cover-extracted accent colors, wave-fill artwork progress, per-source lyric proxies, unified device battery, and a serialized SMTC host.</value></data>
   <data name="Start.Highlight.Settings" xml:space="preserve"><value>All-new Settings pages</value></data>
   <data name="Start.Faq" xml:space="preserve"><value>Frequently asked questions</value></data>
   <data name="Start.Faq.Customization" xml:space="preserve"><value>What should I know about third-party customization tools?</value></data>
